@@ -1,0 +1,38 @@
+modules:
+  jira:workflowPostFunction:
+    - key: cambio-roles-contingencia-rollback-example-workflow-postfunction
+      name: Cambio_roles_contingencia_rollback
+      description: A Jira workflow post function example
+      function: postfunction
+      
+  consumer:
+    - key: role-changes-consumer
+      queue: role-changes-queue
+      function: consumer-function
+
+  function:
+    - key: postfunction
+      handler: index.postfunction
+    
+    - key: consumer-function
+      handler: consumer.handler
+      timeoutSeconds: 900
+
+permissions:
+  scopes:
+    - manage:jira-configuration  
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: https://elastic.snaplogic.com
+
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/04ebacab-2f70-487e-bf6a-17954d50f699

@@ -1,0 +1,12 @@
+{
+  "name": "jira-workflow-postfunction",
+  "version": "1.1.2",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@forge/api": "^6.1.5",
+    "@forge/events": "^2.0.9",
+    "xlsx": "^0.18.5"
+  }
+}
